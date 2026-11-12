@@ -1,5 +1,43 @@
 # Changelog
 
+## [1.4.0] - 2026-11-12
+
+- **What's New**: after the installation and after an update that brings news, a *What's New* tab opens once — in the
+  VS Code window you work in — with what the version brings (FREE / PRO, links into the user manual) and the videos of
+  the CMsoft channel on YouTube, the first one
+  [*AI Writes PLC Program for Emerson PAC Machine Edition*](https://youtu.be/5x2CGgJvYmo): an AI agent writes the
+  program of a hydraulic station in Ladder with this extension, from the specification to the PACSystems Simulator.
+  **CMsoft Import for PAC Machine Edition: What's New** in the Command Palette opens it again.
+- **Ladder blocks written by AI agents (or by hand)**: a Ladder block exported to PAC Machine Edition may now carry only
+  the positions and the connections of its elements — the export computes what PME needs on every element (the
+  instruction ids, the flags that draw the links of parallel branches, the wires), moves coils to the last column and
+  operands next to their pins, and says which element is wrong and why when PME would drop or misread a rung (before,
+  PME dropped such contacts and coils silently and failed on boxes with *0x80010105*). Supported: contacts (normally
+  open, closed, transitions), coils (normal, negated, set, reset), timers (TMR, ONDTR, OFDT), compares, RANGE, math,
+  MOVE, conversions and CALL. Blocks PME exported stay byte for byte as they are.
+- **Ladder blocks taller than 10 rows**: the export writes the size of the drawing PME needs (PME took 10 rows when a
+  file gave none and failed with *0x80010105* on any rung below them - an AI agent hit it with blocks of 24 rungs and
+  more), and raises the size of a block PME exported when rungs were added to it.
+- **A guide to the project and its XML files for AI agents**: **Prepare Workspace** writes
+  `.github/instructions/emerson-import-xml.instructions.md` (Claude Code reads it through `CLAUDE.md`, Copilot for every
+  file) - how a PAC Machine Edition project is organized, how its blocks, data types, variables and hardware files are
+  built, and how to write new ones from scratch that PME compiles: what PACSystems Structured Text accepts (built-in
+  functions as statements, `TON` / `R_TRIG` instances, no `T#` literals, no `%` addresses, no implicit conversion),
+  the Ladder grid and its boxes, arrays, retentive rules, memory and system variables, the steps of a new project and
+  the messages of the compiler with their fixes - each verified by exporting to PME 10.7 and validating. The Ladder
+  rules moved there from `emerson-import.instructions.md`.
+- **MCP calls longer than 5 minutes kept their answer**: the MCP server answered a tool call as plain JSON only when
+  the tool had finished, and MCP clients on Node's fetch (the MCP SDK and the agents built on it) give up after 5
+  minutes. The answer is an event stream (`text/event-stream`) with a keep-alive line every 15 seconds now; a script
+  reads the JSON message from its last `data:` line, as the PowerShell and Python examples of the user manual (section
+  12.6) do now.
+- **One entry per block in the Explorer**: the `.st` file of a Structured Text block sits below its `.xml` — expand the
+  `.xml` to reach the code, as a block is one item in PAC Machine Edition. When it imports Structured Text blocks (and
+  when a workspace with imported ones opens), the extension turns on VS Code's file nesting in the workspace settings
+  (`.vscode/settings.json`: `explorer.fileNesting` — the pattern `*.xml` nests `${capture}.st`, the nests start
+  collapsed). A workspace that turned `explorer.fileNesting.enabled` off is left as it is; the new setting
+  `emersonImport.nestStFiles` (on by default) turned off leaves the workspace settings alone. The files stay two files.
+
 ## [1.3.0] - 2026-10-27
 
 - **Exporting the variable list no longer changes the project**: `Variables.xml` goes to PAC Machine Edition without the

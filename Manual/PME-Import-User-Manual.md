@@ -2,7 +2,7 @@
 
 ## User Manual
 
-**Extension:** CMsoft Import for PAC Machine Edition (`MariuszCzyrnek.emerson-import`) · **Version described:** 1.3.0 · **Date:** October 2026  
+**Extension:** CMsoft Import for PAC Machine Edition (`MariuszCzyrnek.emerson-import`) · **Version described:** 1.4.0 · **Date:** November 2026  
 **Vendor:** CMsoft · [shop.cmsoft.com.pl](https://shop.cmsoft.com.pl) · [office@cmsoft.com.pl](mailto:office@cmsoft.com.pl) · [questions and problem reports](https://github.com/cmariusz/EmersonImport.VSExt/issues)
 
 ![Architecture overview](images/01-architecture.png)
@@ -11,7 +11,7 @@ This manual shows how to install the extension, what PAC Machine Edition needs f
 
 All screenshots were taken with VS Code 1.143 (dark theme) and PAC Machine Edition 10.7 on Windows 11, against a small demo project called **ZZ_CMsoft_ManualDemo** (one PACSystems RX3i target named `Target1`). Numbered red callouts in the pictures are explained in the text below each picture. Private values (license e-mail, license ID, hardware ID, session tokens, the names of other projects in the PAC Machine Edition project store) are hidden by hatched boxes. The chat answers in chapter 11 were written by a scripted stand-in model, because the screenshots were made in a VS Code without a Copilot subscription; the tool calls, the confirmations and the results in those pictures are real (section 11.1).
 
-> **Which version is this?** The manual describes CMsoft Import for PAC Machine Edition **1.3.0**. If the version you installed is older (Extensions view → CMsoft Import for PAC Machine Edition → version number), some commands, messages or settings described here may not exist in it. Update the extension first.
+> **Which version is this?** The manual describes CMsoft Import for PAC Machine Edition **1.4.0**. If the version you installed is older (Extensions view → CMsoft Import for PAC Machine Edition → version number), some commands, messages or settings described here may not exist in it. Update the extension first.
 
 ## Contents
 
@@ -306,7 +306,7 @@ errors → 7 Commit.*
 | --- | --- | --- | --- |
 | Connection | Pick the project in the Windows file dialog — the `.SwxCF` of a project of the PME project store, or a project backup (`.zip`) restored into the store —, then PAC Machine Edition starts hidden and opens it; switch projects the same way; one connection at a time, with its progress shown | **Connection** view, status bar | FREE |
 | Import (PME → files) | Whole project, one target, one item: logic blocks (PLCopen XML, Structured Text also as `.st`), user defined types, the variable list, the hardware configuration, Ethernet Global Data — the XML indented, one element per line | **Project** view (inline icons, toolbar) | FREE: 10 objects per operation; PRO: unlimited |
-| Export (files → PME) | One file (an edited `.st` is merged into its block), or a whole target folder: data types → variables → blocks, each block after the function blocks it uses; hardware configuration and EGD on request; optional deletion of blocks without a file | Explorer right-click, **Project** view | FREE: 10 objects per operation; PRO: unlimited |
+| Export (files → PME) | One file (an edited `.st` is merged into its block; a Ladder `.xml` with only the positions and connections of its elements is completed for PME), or a whole target folder: data types → variables → blocks, each block after the function blocks it uses; hardware configuration and EGD on request; optional deletion of blocks without a file | Explorer right-click, **Project** view | FREE: 10 objects per operation; PRO: unlimited |
 | Safety | A ZIP backup of the project before the first export of a session, the project saved after every export, confirmation before every export — a deletion names its blocks —, `_MAIN` never deleted, an empty `Logic` folder deletes nothing | dialogs, PME's backup folder | FREE / **PRO** |
 | Compile | **Compile Target (Validate)**, **Rebuild Target (Compile All Blocks)**; compile after export (ask / always / never); results in **PROBLEMS** with block and Structured Text line | **Project** view, Explorer and editor of an imported file, notification, **PROBLEMS** | FREE; compile after an export (ask / always): **PRO** |
 | Project | **Back Up Project (ZIP)**, **Open Project in PAC Machine Edition** (hand-over to a PME window) | **Project** view toolbar | FREE |
@@ -365,12 +365,15 @@ command-line helper of section 13.4).
 * **PAC Machine Edition must be closed while the extension is connected** — it cannot work next to an open PME window (section 4.2).
 * **Windows only.** Remote / virtual workspaces are not supported.
 * **Structured Text is edited as text; Ladder as PLCopen XML.** Ladder (LD) blocks come as PLCopen XML as PME exports them, indented
-  (section 7.8): you can version and compare them, and send them back, but they are not meant for editing by hand.
+  (section 7.8). VS Code has no graphical Ladder editor: a new or changed Ladder block is written as XML with the positions and the
+  connections of its elements, and the export adds what PME needs (section 8.7) — the way AI agents write Ladder. Rungs are drawn in
+  PAC Machine Edition.
 * **Ladder (LD) and Structured Text (ST) only.** Function Block Diagram (FBD) blocks and Sequential Function Charts (SFC) are not
   supported — PAC Machine Edition has SFC only for Windows PC and QuickPanel Control targets, and the extension works with Controller
   targets (PACSystems). C blocks cannot be imported: PAC Machine Edition exports no XML for them. The **Project** view lists every block
   with its language all the same.
-* **New blocks need their XML.** A new Structured Text block is a `.st` file next to an `.xml` file that names the block (section 8.7).
+* **New blocks need their XML.** A new Structured Text block is a `.st` file next to an `.xml` file that names the block, a new Ladder
+  block one `.xml` file (section 8.7).
 * **A block cannot change its language on export** — PME refuses to replace a Ladder block by a Structured Text block of the same name.
 * **One PAC Machine Edition operation at a time.** Calls from the UI, Copilot, MCP and CLI wait for each other.
 
@@ -413,7 +416,7 @@ and **CHANGELOG** tabs. Before the installation **Install** is also available th
 **Disable** and **Uninstall**; before the installation the page shows **Install** at that place. The identifier of the extension is
 `MariuszCzyrnek.emerson-import`.*
 
-> **Version note.** The Marketplace may show a version that is older than the one this manual describes (1.3.0). The
+> **Version note.** The Marketplace may show a version that is older than the one this manual describes (1.4.0). The
 > **CHANGELOG** tab lists what each version added. If you need a build that is not on the Marketplace yet, install the VSIX file you
 > received from the vendor (next section).
 
@@ -441,13 +444,13 @@ Use this for computers without internet access, for builds sent to you by the ve
 code --install-extension MariuszCzyrnek.emerson-import
 
 # from a file
-code --install-extension C:\Downloads\emerson-import-1.3.0.vsix
+code --install-extension C:\Downloads\emerson-import-1.4.0.vsix
 
 # check what is installed
 code --list-extensions --show-versions
 ```
 
-The last command lists `mariuszczyrnek.emerson-import@1.3.0` among the installed extensions (VS Code prints the identifier in
+The last command lists `mariuszczyrnek.emerson-import@1.4.0` among the installed extensions (VS Code prints the identifier in
 lower case).
 
 ### 3.5 What you see after the installation
@@ -462,6 +465,11 @@ VS Code reports *Completed installing extension.*, and at its first start the ex
 FREE, the FREE-vs-PRO table and the ways to PRO (section 15.3). Close it — it opens by itself again only on the first start of a new major
 version, or when a license is about to expire (section 15.7).
 
+Below the license panel the first start also opens the **What's New** tab: what the version brings — each function with its FREE or PRO
+badge and a link to its section of this manual — and the videos of the CMsoft channel on YouTube (the picture of a video opens it in the
+browser, after VS Code asks whether to open the external website). It opens once, in the VS Code window you work in; **CMsoft Import for
+PAC Machine Edition: What's New** in the Command Palette opens it again.
+
 The extension starts by itself when VS Code has started (`onStartupFinished`); it does not start PAC Machine Edition until you
 connect. Chapter 5 explains every part of the window.
 
@@ -469,6 +477,9 @@ connect. Chapter 5 explains every part of the window.
 
 VS Code updates Marketplace extensions by itself (Extensions view → the gear of the entry → **Auto Update**). A VSIX installation is
 updated by installing the newer VSIX the same way. To remove the extension: Extensions view → gear → **Uninstall**.
+
+After an update that brings news, the **What's New** tab (section 3.5) opens once with what the new version brings; a restart does not
+open it again, nor does an update without news.
 
 What stays when you update or uninstall:
 
@@ -703,6 +714,7 @@ commands of the extension:
 | Path in the workspace | What it is |
 | --- | --- |
 | `.github/instructions/emerson-import.instructions.md` | Instructions that GitHub Copilot applies to every file (`applyTo: "**"`): the folders, the file formats, the rules for editing Structured Text and for exporting. |
+| `.github/instructions/emerson-import-xml.instructions.md` | How a PAC Machine Edition project and its XML files are built, and how to write new blocks (Structured Text, Ladder), variables and data types from scratch: what the validation accepts, PACSystems memory and system variables, the messages of the compiler and their fixes. |
 | `.github/instructions/emerson-import-cli.instructions.md` | How scripts and agents use the CLI bridge (chapter 13). |
 | `Tools/pme_cli_example.py`, `Tools/pme_cli_example.md` | A complete CLI client in Python and its description. |
 | `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, `.gitignore`, `Tools/README.md` | One section of this extension in each, between `cmsoft:begin` / `cmsoft:end` marks — next to your own text and to the sections of other CMsoft extensions. |
@@ -962,6 +974,8 @@ Target to Workspace** (the listing shows every file):
 Workspace/
 ├─ .pme/
 │  └─ mcp.json                          connection details of the MCP server (section 12.2)
+├─ .vscode/
+│  └─ settings.json                     the Explorer shows each .st below its .xml (section 7.6)
 └─ PmeImport/                           the import folder (setting emersonImport.importFolderName)
    └─ ZZ_CMsoft_ManualDemo/             the project
       └─ Target1/                       the target
@@ -998,8 +1012,13 @@ IF LeadPump = 2 THEN
 
 * Edit the **`.st`** file. Leave the `.xml` next to it as it is: it carries everything else of the block — its interface, its variables,
   its sizes — and the export merges the edited `.st` into it (section 8.2).
-* Ladder (LD) blocks have no `.st`: their `.xml` describes the rungs and boxes with coordinates. Version and compare them; edit them
-  in PAC Machine Edition.
+* Ladder (LD) blocks have no `.st`: their `.xml` describes the rungs and boxes with coordinates. Version and compare them; change them
+  in PAC Machine Edition, or in the `.xml` — the positions and the connections of the elements are enough (section 8.7).
+* **In the Explorer** the `.st` of a block sits below its `.xml` — one entry per block, as in PAC Machine Edition; expand the `.xml`
+  to reach the `.st`. When it imports Structured Text blocks, the extension turns on VS Code's file nesting for that in the settings of
+  the workspace (`.vscode/settings.json`: `explorer.fileNesting`, the pattern `*.xml` nests `${capture}.st`). A workspace that turned
+  `explorer.fileNesting.enabled` off is left as it is; with the setting `emersonImport.nestStFiles` off the extension does not change
+  the workspace settings. The files on disk stay two files either way.
 * An unchanged block comes back byte for byte the same on every import — `.st` and indented `.xml` alike —, so `git diff` shows only real
   changes.
 
@@ -1268,6 +1287,23 @@ A new Structured Text block is two files in `Logic/`: the `.st` with the code an
 
 Chapter 10 creates a block this way (section 10.12) and shows the files.
 
+A new **Ladder** block is one file, `Logic/<block>.xml`, with the positions and the connections of its elements only — contacts, coils,
+timers, compares, `RANGE`, math, moves, conversions and `CALL`s of other blocks. PAC Machine Edition needs more on every element: the number
+of its instruction, the flags that draw the links of parallel branches, the wires through empty cells. The export computes them, moves every
+coil to the last column and every operand next to its pin, and writes the size of the drawing. Where PAC Machine Edition would drop or misread
+an element, the export refuses the block and names the element and the reason — *The Ladder of Pumps was not exported - PME would drop or
+misread it: …* —, and nothing reaches the project; fix the `.xml` and export it again. A block PME exported keeps its data byte for byte:
+when you change the connections of one of its rungs, remove the `<addData>` of the elements you changed (or of all elements of the block), and
+the export computes the block again.
+
+* **The rules for writing Ladder** — the grid, the connections, the boxes and their pins, the instructions the export completes — are in
+  `.github/instructions/emerson-import-xml.instructions.md`, which **Prepare Workspace** writes (section 5.8). AI agents read them; they are
+  the reference for a block written by hand too.
+* **Instructions the export does not complete** — function block instances, counters, shifts, `PID`, `COMM_REQ` … —: put them into a
+  Structured Text block, or copy the rung from a block PAC Machine Edition exported and change only its variables.
+
+For both languages:
+
 * **A new variable** that the block uses goes into the `<globalVars>` of the `<interface>` of its `.xml`: PAC Machine Edition creates it with
   the block. A variable that exists already keeps its definition in PAC Machine Edition.
 * **A `.st` without its `.xml`** is refused: *Block 'Lonely' does not exist in PME and its .xml is missing.*
@@ -1275,7 +1311,8 @@ Chapter 10 creates a block this way (section 10.12) and shows the files.
   the project fails: *… a data type or function block it uses does not exist in PAC Machine Edition (0x80030002).* PAC Machine Edition
   leaves an empty block of that name behind, and the extension deletes it again — the message says so. Export the data type or the
   function block first; **Export Target Folder to PME** does that by itself (section 8.3).
-* **A new block runs only when it is called** — from `_MAIN` or another block that runs (`TestDryRun();`).
+* **A new block runs only when it is called** — from `_MAIN` or another block that runs (`TestDryRun();` in Structured Text, a `CALL` in
+  Ladder: **Export Target Folder to PME** exports the block a Ladder `CALL` names before the block with the `CALL`).
 * **A block keeps its language.** An `.xml` cannot turn an existing Ladder block into Structured Text (section 9.5).
 
 ### 8.8 The FREE limits
@@ -2038,6 +2075,9 @@ Keep the confirmations on, commit before an AI session, and keep the backup that
 
 * `.github/instructions/emerson-import.instructions.md` — read by Copilot for every file (`applyTo: "**"`): the folders of the import, the file
   formats, the workflow *connect → import → edit → export → compile → read problems* and the rules of this chapter;
+* `.github/instructions/emerson-import-xml.instructions.md` — how the project and its XML files are built and how to write new Structured
+  Text and Ladder blocks, variables and data types that PME compiles (what PACSystems Structured Text accepts, the Ladder grid, the messages
+  of the compiler and their fixes);
 * `.github/instructions/emerson-import-cli.instructions.md` — the MCP server and the CLI bridge (chapters 12 and 13);
 * a section in `AGENTS.md`, `CLAUDE.md` and `.github/copilot-instructions.md` — read by Claude Code, Codex, Cursor and similar agents;
 * `.github/ProjectDescription.md` — the description of *your* project. The instructions ask the assistant to fill it in — with Mermaid diagrams
@@ -2077,7 +2117,7 @@ scripts.
 
 | Property | Value |
 | --- | --- |
-| Transport | *Streamable HTTP*; the answers are plain JSON |
+| Transport | *Streamable HTTP*; an answer is an event stream (`text/event-stream`) whose `data:` line holds the JSON message, and a keep-alive line every 15 s holds a call open that runs for many minutes (the import of a big target, a compilation) |
 | Address | `http://127.0.0.1:<port>/mcp` — **this computer only**; the port is chosen anew every time the server starts |
 | Authentication | the header `Authorization: Bearer <token>` (or `x-pme-token: <token>` for clients that cannot set `Authorization`); the token is generated anew every time the server starts |
 | Switch | **on by default** — setting `emersonImport.mcp.enabled` |
@@ -2249,6 +2289,9 @@ The protocol is short. A client does three things:
 2. **`notifications/initialized`** — a notification; the server answers HTTP 202 without a body.
 3. **`tools/list`** and **`tools/call`** — as often as needed.
 
+Every answer to a request is an event stream (`Content-Type: text/event-stream`): the JSON-RPC message is its last `data:` line, and the lines
+that start with `:` only keep a long call open. The examples below read it that way.
+
 #### PowerShell
 
 Save it as `Tools\mcp_example.ps1` in the workspace:
@@ -2269,7 +2312,11 @@ function Invoke-Mcp([string]$Method, $Params = @{}) {
     if (-not $headers.ContainsKey('mcp-session-id') -and $resp.Headers['mcp-session-id']) {
         $headers['mcp-session-id'] = [string]$resp.Headers['mcp-session-id']
     }
-    ($resp.Content | ConvertFrom-Json).result
+    # The answer is an event stream: the message is its last 'data:' line (lines starting with ':' keep a long call open)
+    $text = [Text.Encoding]::UTF8.GetString($resp.RawContentStream.ToArray())
+    $data = @($text -split "`r?`n" | Where-Object { $_.StartsWith('data:') })
+    if ($data.Count -gt 0) { $text = $data[-1].Substring(5) }
+    ($text | ConvertFrom-Json).result
 }
 
 function Invoke-Tool([string]$Name, $Arguments = @{}) {
@@ -2343,7 +2390,9 @@ def rpc(method, params=None, notify=False):
         raw = response.read().decode("utf-8")
     if notify or not raw.strip():
         return None
-    message = json.loads(raw)
+    # the answer is an event stream: the message is its last "data:" line (":" lines keep a long call open)
+    data = [line[5:] for line in raw.splitlines() if line.startswith("data:")]
+    message = json.loads(data[-1] if data else raw)
     if "error" in message:
         raise RuntimeError(message["error"])
     return message["result"]
@@ -2397,7 +2446,7 @@ The answer to `initialize` names the server and its version:
 
 ```json
 { "result": { "protocolVersion": "2025-06-18", "capabilities": { "tools": {} },
-              "serverInfo": { "name": "emerson-import", "version": "1.3.0" } }, "jsonrpc": "2.0", "id": 1 }
+              "serverInfo": { "name": "emerson-import", "version": "1.4.0" } }, "jsonrpc": "2.0", "id": 1 }
 ```
 
 A tool call and its result — every tool answers with **one text item that holds a JSON document**; parse it as the examples do:
@@ -2450,6 +2499,7 @@ The answers below are the real ones of the server.
 | HTTP **400** *The first request must be an MCP initialize request* | Send `initialize` first, without a session id. |
 | HTTP **404** *Session not found - initialize again* | The `mcp-session-id` is not one of this server — an old one, or the session was closed. Start with `initialize` again. |
 | HTTP **404** *Not found* | A path other than `/mcp` (and `/health`). |
+| A script of version 1.3 fails on the answer — `ConvertFrom-Json`: *Invalid JSON primitive*, Python: *Expecting value* | The answer is an event stream since version 1.4: read the JSON message from its last `data:` line, as the examples of section 12.6 do. |
 | Connection refused | VS Code is closed, the extension has not started yet, or the port is old. |
 | A tool answers `LICENSE_REQUIRED` | The tools need PRO or the trial (chapter 15). |
 | A tool answers *Not connected to PME.* — *Call pme_connect first.* | Connect first: `pme_connect`, or **Connect** in VS Code. |
@@ -2772,6 +2822,7 @@ to everyone who opens the folder. Before you trust a repository that you did not
 | `emersonImport.autoConnect` | boolean | `false` | Connect to PME when a workspace opens. |
 | `emersonImport.showDetails` | boolean | `false` | Write the details of failed bridge calls (stack traces, hints) to the output channel. |
 | `emersonImport.formatXml` | boolean | `true` | Import the XML files PME writes on one line (logic blocks, data types, Variables.xml, Hardware.xml) indented - one element per line, so they can be read, compared and edited. The export to PME removes the indentation again: PME gets its own one-line form. Off: the files stay exactly as PME writes them. |
+| `emersonImport.nestStFiles` | boolean | `true` | Show the Structured Text of an ST block (<block>.st) below its PLCopen XML (<block>.xml) in the Explorer, one entry per block as in PME. When ST blocks are imported - and when a workspace with imported ST blocks opens - the extension turns on VS Code's file nesting in the settings of the workspace (explorer.fileNesting: the *.xml pattern nests ${capture}.st, nests start collapsed). A workspace that turned explorer.fileNesting.enabled off is left as it is. Off: the workspace settings are not changed. |
 | `emersonImport.compileAfterExport` | string | `"ask"` | Compile the target (PME Validate) after a file or a target folder was exported to PME (PRO). In the FREE plan the setting acts as never - compile with Compile Target (Validate). Values: `ask`, `always`, `never`. |
 | `emersonImport.lmTools.autoConfirmExports` | boolean | `false` | Let the Copilot tools that write into PME (pme_export_file, pme_export_folder) change the project without asking first. |
 | `emersonImport.mcp.enabled` | boolean | `true` | Run the localhost MCP server (Streamable HTTP) exposing the pme_* tools to MCP clients (Claude, Copilot, other agents). The endpoint and its Bearer token are written to .pme/mcp.json while it runs. MCP clients act without confirmation dialogs: the export tools change the PME project directly. |
@@ -3006,6 +3057,7 @@ that the extension started itself (section 4.2).
 | *… failed: a data type or function block it uses does not exist in PAC Machine Edition (0x80030002). PME left an empty block … behind; it was removed.* | The block declares a variable of a type that is not in the project yet. Export the data type or the function block first — **Export Target Folder to PME** orders them by itself (section 8.3). |
 | *Block '…' does not exist in PME and its .xml is missing.* | A new block needs its `.xml` next to its `.st` (section 8.7). |
 | *'…' is not a Structured Text block.* | A `.st` file for a block that is Ladder or FBD in PAC Machine Edition: export its `.xml` instead. |
+| *The Ladder of … was not exported - PME would drop or misread it: …* | An element of the Ladder `.xml` that PAC Machine Edition would lose or read wrongly — the message names it and the reason (a coil that does not end its rung, power from an element at or right of its own column, two elements in one cell, a box the export does not complete …). Nothing was exported: fix the position or the connection (section 8.7) and export the file again. |
 | *'…' is not a PME file this extension can export.* | The file is none of the kinds of section 8.4 (for example a note or a renamed file). |
 | *Variables exported to PME: …, rejected: …* | PAC Machine Edition refused some variables — the log lists them (often *Invalid data type*: a variable of a data type or function block written by hand; let the block that uses it declare it, Appendix D.6). |
 | Variables such as `Pump1_Cmd`, `Pump1Ctl_Reset`, `PumpFB_LastContactor` in the project | Left behind by an export of `Variables.xml` with version 1.1 or older, which sent the elements of structured variables along (section 8.3); version 1.2 leaves them out. Delete these variables in PAC Machine Edition, or restore a backup from before that export (section 6.5). |
@@ -3059,8 +3111,10 @@ you or its tools give it.
 
 **Which PAC Machine Edition versions work?** 10.x — verified with 10.7 (section 2.6).
 
-**Can I edit Ladder in VS Code?** Ladder and FBD blocks come as PLCopen XML: you can compare and version them, and export them back, but you edit
-them in PAC Machine Edition. Structured Text is plain text (section 7.6).
+**Can I edit Ladder in VS Code?** As PLCopen XML, yes: a new or changed Ladder block needs only the positions and the connections of its
+elements, and the export adds what PAC Machine Edition needs (section 8.7) — AI agents write Ladder this way, with the rules **Prepare
+Workspace** gives them (section 5.8). VS Code has no graphical Ladder editor: rungs are drawn in PAC Machine Edition. FBD blocks come as
+PLCopen XML too — compare and version them, edit them in PAC Machine Edition. Structured Text is plain text (section 7.6).
 
 **Can two people work on the same project?** Use Git for the files and one PAC Machine Edition project per person. The extension changes the
 project in the PAC Machine Edition it started on *your* computer.
@@ -3130,6 +3184,7 @@ also in the Command Palette (`F1`). The license column follows the license check
 | --- | --- | --- | --- | --- | --- |
 | **CMsoft Import for PAC Machine Edition: Open User Manual** | `emerson-import.openHelp` | palette, walkthrough, the empty Project view, the **CMsoft** item, **Open Help** of messages | FREE | 1.5 | Opens this manual, optionally at a section. |
 | **CMsoft Import for PAC Machine Edition: Search the User Manual** | `emerson-import.searchHelp` | palette, walkthrough | FREE | 1.5 | Lists the chapters and sections of this manual and opens the chosen one. |
+| **CMsoft Import for PAC Machine Edition: What's New** | `emerson-import.showWhatsNew` | palette | FREE | 3.5 | Opens the What's New tab: what the version brings, with links into this manual, and the CMsoft videos on YouTube. It opens by itself once after the installation and after an update that brings news. |
 | **Help: CMsoft Manuals…** | `cmsoft.licenseHub.manuals` | palette (**Help: CMsoft Manuals…**), the **CMsoft** item | FREE | 1.5 | Lists the manuals of every installed CMsoft extension. |
 
 **License**
@@ -3193,6 +3248,7 @@ The same 16 tools serve GitHub Copilot (Language Model tools, `#pme_…`, chapte
 ├─ .pme/
 │  ├─ mcp.json                        MCP server: endpoint and token of this VS Code session (chapter 12)
 │  └─ cli.json                        CLI bridge: endpoint and token (chapter 13, when the bridge is on)
+├─ .vscode/settings.json              explorer.fileNesting: each .st below its .xml (section 7.6, setting emersonImport.nestStFiles)
 └─ written by Prepare Workspace (section 5.8):
    .github/instructions/emerson-import*.instructions.md, .github/copilot-instructions.md, .github/ProjectDescription.md,
    AGENTS.md, CLAUDE.md, .gitignore, Tools/README.md, Tools/pme_cli_example.py, Tools/pme_cli_example.md, UserFiles/

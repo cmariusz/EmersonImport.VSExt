@@ -3,7 +3,7 @@
 🌐 **[www.cmsoft.com.pl](https://www.cmsoft.com.pl)** — all CMsoft extensions, the shop and contact
 
 <!-- VERSION-BADGE -->
-[![Version](https://img.shields.io/badge/version-1.3.0-blue)](https://marketplace.visualstudio.com/items?itemName=MariuszCzyrnek.emerson-import)
+[![Version](https://img.shields.io/badge/version-1.4.0-blue)](https://marketplace.visualstudio.com/items?itemName=MariuszCzyrnek.emerson-import)
 <!-- /VERSION-BADGE -->
 
 Import Emerson PAC Machine Edition projects into VS Code as PLCopen XML and Structured Text, edit them and export them back to PME - with Copilot tools, a chat assistant and an MCP server.
@@ -13,6 +13,13 @@ data types, variables, hardware configuration and EGD of a PACSystems target int
 with the tools you like — Copilot included —, export them back to PME, compile the target and read the
 results in the **Problems** panel. Or let an AI agent do the round trip through the built-in Language Model
 tools and MCP server.
+
+[![AI Writes PLC Program for Emerson PAC Machine Edition - watch on YouTube](https://img.youtube.com/vi/5x2CGgJvYmo/maxresdefault.jpg)](https://youtu.be/5x2CGgJvYmo)
+
+▶ [Watch on YouTube](https://youtu.be/5x2CGgJvYmo): an AI agent writes the whole PLC program of a hydraulic station in
+Ladder from a written specification, exports it to PAC Machine Edition with this extension, finds the cause of a
+failing export on its own and compiles to 0 errors and 0 warnings — then the program runs in the PACSystems
+Simulator (12 min).
 
 > **Requirements:** Windows 10 or 11 and **PAC Machine Edition** (Emerson) installed and licensed — tested
 > with version 10.7. The extension drives PME through its automation interface and does not replace it.
@@ -60,6 +67,12 @@ PRO comes as a monthly or yearly subscription per seat, with a free trial — se
 **CMsoft Import for PAC Machine Edition: Manage License / Subscription** and the shared **CMsoft** item in
 the status bar.
 
+**What's New** — after the installation and after an update that brings news, the extension opens a *What's
+New* tab once: what the version brings, with links into the user manual, and the videos of the
+[CMsoft channel on YouTube](https://www.youtube.com/@cmsoft.com.pl-ai) — like the
+[AI agent writing a whole Ladder program for PAC Machine Edition](https://youtu.be/5x2CGgJvYmo).
+**CMsoft Import for PAC Machine Edition: What's New** in the Command Palette opens it again.
+
 ## Getting started
 
 1. Close PAC Machine Edition and open a folder in VS Code (the projects are imported into
@@ -91,7 +104,12 @@ PME writes these XML files on one line; the extension indents them — one eleme
 compare and edit them. Nothing else changes: the export to PME removes the indentation again, and PME reads
 exactly the file it wrote (`emersonImport.formatXml` off keeps PME's one-line files). Importing a target again
 replaces these files and removes the files of blocks that no longer exist, so the folder can be kept under
-version control: unchanged blocks come out byte for byte the same. Ladder (LD) blocks are imported as XML.
+version control: unchanged blocks come out byte for byte the same. Ladder (LD) blocks are imported as XML; a new or changed Ladder block can be written with the
+positions and connections of its elements only — the export to PME adds what PME needs (the rules for AI agents:
+**Prepare Workspace**).
+In the Explorer the `.st` of a block sits below its `.xml`, one entry per block as in PME: the extension turns
+on VS Code's file nesting for it in the workspace settings (`explorer.fileNesting`; `emersonImport.nestStFiles`
+off leaves the workspace settings alone).
 **Not supported:** Function Block Diagram (FBD) blocks and Sequential Function Charts (SFC — PME has them only
 for Windows PC and QuickPanel Control targets, not for PACSystems), and C blocks: PME exports no XML for them.
 
@@ -106,6 +124,8 @@ for Windows PC and QuickPanel Control targets, not for PACSystems), and C blocks
   `.pme/cli.json` — see below.
 - **Prepare Workspace** (PRO) puts the instructions for AI agents into the workspace:
   `.github/instructions/emerson-import.instructions.md` (Copilot applies it to every file),
+  `emerson-import-xml.instructions.md` (how a PME project and its XML files are built, and how to write new
+  Structured Text and Ladder blocks, variables and data types that PME compiles),
   `emerson-import-cli.instructions.md`, `Tools/pme_cli_example.py`, and a section of this extension in
   `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, `.gitignore` and `Tools/README.md` — next to
   the sections of the other CMsoft extensions; your own text stays.

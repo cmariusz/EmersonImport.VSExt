@@ -10,6 +10,9 @@ PACSystems controllers into this workspace and exports edited files back to PME.
 interface: PME runs **hidden** while the extension is connected, and **no other PME window may be open** then.
 Words: **import** = PME → workspace, **export** = workspace → PME.
 
+How a PME project and its XML files are built, and how to write new blocks (Structured Text, Ladder), variables and
+data types that PME compiles: `.github/instructions/emerson-import-xml.instructions.md`.
+
 ## Project Description
 
 The file `.github/ProjectDescription.md` describes the automation project of this workspace. It is shared with the
@@ -70,7 +73,9 @@ it exports a file to PME.
   variables are in the `<interface>` of the block's `.xml`.
 - **Structured Text of PAC Machine Edition 10.7:** a BOOL takes `1` / `0` — `TRUE`, `FALSE` and `ON` are reported as
   *Error 8004: Unknown variable* by the validation. A block is called as `Name();`, a function block instance as
-  `Instance(In := x, …);`, and its outputs are read as `Instance.Out`.
+  `Instance(In := x, …);`, and its outputs are read as `Instance.Out`. Built-in functions are statements
+  (`INT_TO_REAL(IntVar, RealVar);`), there are no `T#` literals, no direct `%` addresses and no implicit type
+  conversion — section 6.1 of `emerson-import-xml.instructions.md`.
 - **A variable the code uses must exist:** a global one in `Variables.xml` (export the variables before the
   blocks — `pme_export_folder` does it in this order) or in the `<globalVars>` of the `<interface>` of the block's
   `.xml` (PME creates it with the block), a parameter or local variable in the `<interface>` of the block. A block
@@ -80,8 +85,10 @@ it exports a file to PME.
   data type.
 - **A new ST block:** copy the `.xml` and `.st` of a similar block, rename both files and the `pou name` inside the
   `.xml`, adapt the `<interface>`, then export the `.st`. Afterwards `pme_refresh`.
-- **Ladder, FBD and IL blocks** are XML with the graphical layout: read them to understand the logic; change them
-  only when the user asks for it, in small steps, and validate each one.
+- **Ladder (LD) blocks** are written and changed as XML too: positions and connections only — the export computes
+  PME's vendor data (section 6.2 of `emerson-import-xml.instructions.md`). **FBD and IL blocks** are XML with the
+  graphical layout: read them to understand the logic; change them only when the user asks for it, in small steps,
+  and validate each one.
 - **XML layout:** the whitespace between elements does not matter — the export to PME removes it. The whitespace
   inside an element that holds text is its value: never wrap or indent the text of an element (`<st>`, `<Name>`,
   `<Description>`, `<documentation>` …) onto lines of its own, and never re-encode a file. Keep the file names — the

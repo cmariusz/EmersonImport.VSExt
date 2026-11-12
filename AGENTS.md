@@ -5,6 +5,9 @@ Edition** VS Code extension. Read before working with these files:
 
 - [.github/instructions/emerson-import.instructions.md](.github/instructions/emerson-import.instructions.md) — the workflow,
   the `pme_*` tools and the rules;
+- [.github/instructions/emerson-import-xml.instructions.md](.github/instructions/emerson-import-xml.instructions.md) — the
+  PME project structure and its PLCopen XML files: reading them, writing new blocks (Structured Text, Ladder),
+  variables and data types from scratch;
 - [.github/instructions/emerson-import-cli.instructions.md](.github/instructions/emerson-import-cli.instructions.md) — the
   MCP server (`.pme/mcp.json`) and the CLI bridge for scripts and agents.
 
