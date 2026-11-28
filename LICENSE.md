@@ -3,7 +3,7 @@
 **Product:** CMsoft Import for PAC Machine Edition — Visual Studio Code extension (`MariuszCzyrnek.emerson-import`)
 **Licensor:** Mariusz Czyrnek CM-SOFT, trading as CMsoft, Kornatka 23, 32-410 Dobczyce, Poland, NIP (VAT-ID) PL 894-253-07-59 — `office@cmsoft.com.pl`, <https://shop.cmsoft.com.pl> ("Licensor", "we", "us")
 **Applies to:** version **1.0.0** and later
-**Version of this EULA:** 1.0 — 2026-10-25
+**Version of this EULA:** 1.1 — 2026-11-27
 
 > **IMPORTANT — READ CAREFULLY.** This End User License Agreement ("Agreement")
 > is a legal agreement between you (an individual or a legal entity, "you") and
@@ -22,7 +22,7 @@
 
 - **"Seat"** — the right of one named individual, identified by an e-mail
   address, to use Paid Features on one activated workstation (physical or
-  virtual). Every license covers exactly one Seat.
+  virtual) at a time. Every license covers exactly one Seat.
 - **"Business Customer"** — anyone who acquires or uses the Software in
   connection with a trade, business, craft or profession, including public
   bodies. **"Consumer"** — a natural person acting for purposes outside such
@@ -56,8 +56,8 @@ to install and use the Software:
 1. **Free Features** — free of charge, for an unlimited time, for internal
    business or personal purposes, on any number of workstations you control.
 2. **Paid Features** — one license, one Seat: only on the workstation on which
-   the license is activated, and only for the duration of the corresponding
-   subscription or license term.
+   the license is activated, one workstation at a time, and only for the
+   duration of the corresponding subscription or license term.
 
 You may make a reasonable number of backup copies of the installation package
 for archival purposes.
@@ -66,16 +66,33 @@ for archival purposes.
 machines, VDI, terminal-server, RDP, Citrix or cloud workstations. For Paid
 Features, each such instance counts as a workstation; the activation must remain
 bound to exactly one instance, and cloning an activated instance does not create
-additional Seats.
+additional Seats — a clone running at the same time as the activated instance
+is use on more workstations than the license has Seats.
 
 **Licenses of an organisation.** Every license is a single-Seat license; an
 organisation that needs Paid Features on several workstations acquires one
 license per workstation. The organisation (a) assigns each license to one named
-individual and may reassign it when that individual leaves or changes role
-(moving a license to another workstation goes through the Licensor), (b) ensures
-that its users comply with this Agreement, and (c) is responsible for their
-breaches of it as for its own. When a license ends, its Paid Features end with
-it.
+individual and may reassign it when that individual leaves or changes role (a
+license moves to another workstation through the license panel of the Software,
+as described below), (b) ensures that its users comply with this Agreement, and
+(c) is responsible for their breaches of it as for its own. When a license ends,
+its Paid Features end with it.
+
+**Online confirmation, moving a Seat, simultaneous use.** Paid Features confirm
+the license with the Licensor's license server at every start of the Software
+and periodically while it runs; without a confirmation they keep working for up
+to 30 days after the last one, unless the Licensor issued the license for
+offline use. You may move a Seat to another workstation yourself: release it in
+the Software, or activate it on the new workstation with the e-mail address,
+company and country given at the purchase and the code sent to the e-mail
+address of the license — the previous workstation then loses the Seat at its
+next confirmation. A Seat can change workstations up to three times in 30 days;
+further moves go through the Licensor. A free trial cannot be moved. If more
+workstations use a license at the same time than it has Seats, the license
+server blocks the license automatically and Paid Features stop on all its
+workstations until the Licensor has reviewed the case. You may contact the
+Licensor to have the block reviewed by a person; the Licensor answers within two
+business days and lifts the block when the use complied with this Agreement.
 
 ## 3. Restrictions
 

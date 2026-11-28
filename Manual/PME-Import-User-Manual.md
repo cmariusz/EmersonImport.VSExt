@@ -2,7 +2,7 @@
 
 ## User Manual
 
-**Extension:** CMsoft Import for PAC Machine Edition (`MariuszCzyrnek.emerson-import`) · **Version described:** 1.4.0 · **Date:** November 2026  
+**Extension:** CMsoft Import for PAC Machine Edition (`MariuszCzyrnek.emerson-import`) · **Version described:** 1.5.0 · **Date:** November 2026  
 **Vendor:** CMsoft · [shop.cmsoft.com.pl](https://shop.cmsoft.com.pl) · [office@cmsoft.com.pl](mailto:office@cmsoft.com.pl) · [questions and problem reports](https://github.com/cmariusz/EmersonImport.VSExt/issues)
 
 ![Architecture overview](images/01-architecture.png)
@@ -11,7 +11,7 @@ This manual shows how to install the extension, what PAC Machine Edition needs f
 
 All screenshots were taken with VS Code 1.143 (dark theme) and PAC Machine Edition 10.7 on Windows 11, against a small demo project called **ZZ_CMsoft_ManualDemo** (one PACSystems RX3i target named `Target1`). Numbered red callouts in the pictures are explained in the text below each picture. Private values (license e-mail, license ID, hardware ID, session tokens, the names of other projects in the PAC Machine Edition project store) are hidden by hatched boxes. The chat answers in chapter 11 were written by a scripted stand-in model, because the screenshots were made in a VS Code without a Copilot subscription; the tool calls, the confirmations and the results in those pictures are real (section 11.1).
 
-> **Which version is this?** The manual describes CMsoft Import for PAC Machine Edition **1.4.0**. If the version you installed is older (Extensions view → CMsoft Import for PAC Machine Edition → version number), some commands, messages or settings described here may not exist in it. Update the extension first.
+> **Which version is this?** The manual describes CMsoft Import for PAC Machine Edition **1.5.0**. If the version you installed is older (Extensions view → CMsoft Import for PAC Machine Edition → version number), some commands, messages or settings described here may not exist in it. Update the extension first.
 
 ## Contents
 
@@ -416,7 +416,7 @@ and **CHANGELOG** tabs. Before the installation **Install** is also available th
 **Disable** and **Uninstall**; before the installation the page shows **Install** at that place. The identifier of the extension is
 `MariuszCzyrnek.emerson-import`.*
 
-> **Version note.** The Marketplace may show a version that is older than the one this manual describes (1.4.0). The
+> **Version note.** The Marketplace may show a version that is older than the one this manual describes (1.5.0). The
 > **CHANGELOG** tab lists what each version added. If you need a build that is not on the Marketplace yet, install the VSIX file you
 > received from the vendor (next section).
 
@@ -444,13 +444,13 @@ Use this for computers without internet access, for builds sent to you by the ve
 code --install-extension MariuszCzyrnek.emerson-import
 
 # from a file
-code --install-extension C:\Downloads\emerson-import-1.4.0.vsix
+code --install-extension C:\Downloads\emerson-import-1.5.0.vsix
 
 # check what is installed
 code --list-extensions --show-versions
 ```
 
-The last command lists `mariuszczyrnek.emerson-import@1.4.0` among the installed extensions (VS Code prints the identifier in
+The last command lists `mariuszczyrnek.emerson-import@1.5.0` among the installed extensions (VS Code prints the identifier in
 lower case).
 
 ### 3.5 What you see after the installation
@@ -486,6 +486,8 @@ What stays when you update or uninstall:
 * your settings (`emersonImport.*` in the user or workspace settings);
 * everything in your workspaces — the imported files, `.pme/`, the instruction files of **Prepare Workspace**;
 * the license: it is stored for the computer, not for the installation, so a reinstalled extension is PRO again at once (chapter 15).
+  Before you uninstall for good, click **Release license from this computer** in the license panel — the seat is then free for another
+  computer (section 15.6).
 
 ---
 
@@ -2446,7 +2448,7 @@ The answer to `initialize` names the server and its version:
 
 ```json
 { "result": { "protocolVersion": "2025-06-18", "capabilities": { "tools": {} },
-              "serverInfo": { "name": "emerson-import", "version": "1.4.0" } }, "jsonrpc": "2.0", "id": 1 }
+              "serverInfo": { "name": "emerson-import", "version": "1.5.0" } }, "jsonrpc": "2.0", "id": 1 }
 ```
 
 A tool call and its result — every tool answers with **one text item that holds a JSON document**; parse it as the examples do:
@@ -2871,7 +2873,8 @@ A click opens the list **CMsoft Licenses and Manuals**; choose a license to open
 
 ![The CMsoft Licenses and Manuals list](images/15-cmsoft-hub-menu.png)
 
-The row **License** of the **Connection** view shows `FREE` or `PRO` with the validity, and opens the same panel. The commands (Command Palette):
+The row **License** of the **Connection** view shows `FREE` or `PRO` with the validity (`BLOCKED` when the license server has blocked the
+license — section 15.6), and opens the same panel. The commands (Command Palette):
 
 | Command | Does |
 | --- | --- |
@@ -2880,7 +2883,7 @@ The row **License** of the **Connection** view shows `FREE` or `PRO` with the va
 | **CMsoft Import for PAC Machine Edition: Refresh License Status** | Asks the license server for this computer's license |
 | **CMsoft Import for PAC Machine Edition: Generate Activation Token** | Asks for e-mail, company, country and your consent, creates the activation token (`TIAREQ-…`) of this computer and offers **Copy Token** or the license panel |
 | **CMsoft Import for PAC Machine Edition: Activate License Key** | Asks for the key (`TIAKEY-…`) in an input box; the license terms must have been accepted first — otherwise the panel opens |
-| **CMsoft Import for PAC Machine Edition: Deactivate License on this Computer** | Removes the key from this computer (after a confirmation) |
+| **CMsoft Import for PAC Machine Edition: Deactivate License on this Computer** | Removes the key from this computer (after a confirmation); the seat stays assigned to this computer — **Release license from this computer** in the panel gives it back (section 15.6) |
 | **CMsoft Import for PAC Machine Edition: Save License Key to File** | Saves the key as `emerson-import-license-key.txt` — keep it for a reinstallation |
 | **CMsoft Import for PAC Machine Edition: Copy Hardware ID** | The same questions as *Generate Activation Token*; copies the token to the clipboard |
 | **CMsoft Import for PAC Machine Edition: Buy License** | Starts the purchase (section 15.4) |
@@ -2893,8 +2896,8 @@ The prefixes `TIAREQ-` and `TIAKEY-` are the token and key formats of all CMsoft
 
 *The license panel without a license: (1) the badge **FREE**; (2) the FREE-vs-PRO table; (3) the acceptance of the license terms; (4) the
 activation form with the hardware ID of the computer (hidden here); (5) **Buy online**, next to **Order by e-mail** and **Copy HWID** — enabled
-once the terms are accepted and the form is filled in. With a license, **Your license** at the top lists plan, validity, e-mail, seat, license ID
-and hardware ID.*
+once the terms are accepted and the form is filled in. With a license, **Your license** at the top lists plan, validity, the next online check,
+e-mail, seat, license ID and hardware ID.*
 
 | Part | What to do |
 | --- | --- |
@@ -2904,6 +2907,7 @@ and hardware ID.*
 | **Buy online** | Starts the purchase in the browser and activates the license automatically (section 15.4). |
 | **Order by e-mail** | Creates an activation token and opens an e-mail to the vendor; the vendor answers with a key. |
 | **Copy HWID** | Copies the activation token (`TIAREQ-…`: the hardware ID with the full fingerprint) — to send to the vendor or paste into a form. |
+| **I already have a license** | A license bought for another computer, for example one that replaces a computer you no longer use. With the e-mail, company and country of the purchase filled in above, click **Activate my license on this computer** (section 15.6). |
 | **I have a key** | Paste the license key (`TIAKEY-…`) and click **Activate**. |
 | **Buy a license** | A link at the bottom that opens the pricing page. |
 
@@ -2937,15 +2941,29 @@ different machine* — generate a new token on this computer and request a new k
 | Extend or renew | **Extend license** in **Your license**. |
 | Stop the renewal | **Cancel subscription**: it will not renew and nothing more is charged; the license stays valid until the end of the paid period. (Only shown while the subscription renews automatically.) |
 | See the seat and validity | **Your license** (a license covers one computer: *Seat 1 of 1*). |
-| Remove the key from this computer | **Deactivate on this computer**. The key is removed and PRO stays locked until a key is activated again. The seat **stays assigned to this computer on the license server** — to move the license to another computer, contact the vendor. |
-| Move to another computer / change the hardware | Contact the vendor (`subscription@cmsoft.com.pl`); the hardware ID of the new computer is needed (**Copy HWID**). |
+| Give the seat back | **Release license from this computer** (after a confirmation). The key is removed here and the seat is free for another computer. It needs a connection to the license server; offline, the panel offers to remove the key from this computer only — the seat then stays assigned to it until the license is moved from the other computer. |
+| Move to another computer | On the **new** computer open the license panel, accept the terms, fill in the **e-mail address, company and country given at the purchase**, tick the consent and click **Activate my license on this computer**. A 6-digit code is sent to the e-mail address of the license — enter it and click **Confirm**. A free seat is used at once; when the seat is still in use (the old computer is broken or out of reach), the panel lists it with its last use — **Move to this computer** takes it over, and the old computer loses the license when it next starts the extension. |
+| How often | A seat can change computers **3 times in 30 days**; for more, contact the vendor (`subscription@cmsoft.com.pl`). A **free trial** cannot be moved. |
+| Remove the key without giving the seat back | **CMsoft Import for PAC Machine Edition: Deactivate License on this Computer** (command). The seat stays assigned to this computer on the license server. |
 | Keep a copy of the key | **Save License Key to File**. |
+
+**License blocked.** If more computers use one license at the same time than it has seats, the license server blocks it: the panel and a
+notification say *Too many computers are using license LIC-… at the same time*, the badge reads **BLOCKED** and the PRO features stop on every
+computer of the license. Click **Contact CMsoft** — an e-mail with the license number, the hardware ID and the extension version opens. When
+CMsoft has unblocked the license, click **Refresh license status**.
 
 ### 15.7 Offline use, renewals, expiry
 
-* The license **works offline**: the signed key is verified on your computer. The extension talks to the license server only for activation,
-  the trial, purchases, cancelling and renewals.
-* A subscription that renews automatically gets its new key by itself — at startup and every hour while VS Code is open and online.
+* The signed key is verified on your computer. With a license stored, the extension **confirms it with the license server at every start and
+  every two hours** while VS Code is open; each confirmation renews the key for the next **30 days**. A renewed term, changed PRO features, a
+  license moved to another computer or a revoked license arrive this way.
+* **Without a connection** PRO keeps working for 30 days after the last confirmation. In the last week a notification asks you to connect;
+  afterwards the extension returns to FREE until the next connection — nothing is lost, the license comes back at the next start online (or
+  with **Refresh license status**). **Your license** shows the date as *Online check: By …*. A missing connection never blocks or removes the
+  license by itself.
+* Computers that never have internet: ask the vendor for a license issued **for offline use** — it works to its end date without the 30-day
+  check (*Online check: Not required*).
+* A subscription that renews automatically gets its new key by itself.
 * When a license ends, a short **grace period** can apply (the panel says *grace period*); afterwards the badge reads **EXPIRED** and the
   extension returns to FREE. A license that has expired, or expires within 7 days and does not renew by itself, opens the license panel when
   VS Code starts — at most once a day.
@@ -2956,8 +2974,9 @@ different machine* — generate a new token on this computer and request a new k
 ### 15.8 What data leaves the computer
 
 No telemetry is sent and no project data leaves your computer through the extension. The only network traffic of the extension is the license
-traffic above; it carries the e-mail, company and country you entered, the hardware ID and the license data — see `PRIVACY.md` in the extension
-package (link in the panel).
+traffic above; it carries the e-mail, company and country you entered, the hardware ID, the license data and — with each confirmation — a random
+identifier of the VS Code window and the extension version; the license server keeps the country of the connection, not the IP address — see
+`PRIVACY.md` in the extension package (link in the panel).
 
 **AI assistants are different.** An assistant that calls the tools of chapters 11 – 13 receives their results — Structured Text, variable names,
 target names, validation messages — and typically forwards them to its model provider. The extension does not do that; the assistant and its
@@ -3096,6 +3115,7 @@ that the extension started itself (section 4.2).
 | `LICENSE_HWID_MISMATCH` | The key was issued for another computer or the hardware changed (section 15.5). |
 | Badge **EXPIRED** | The subscription ended; **Extend license** (section 15.6). |
 | Badge **ERROR** | System clock set back — connect to the internet, **Refresh license status** (section 15.7). |
+| Badge **BLOCKED** | More computers used the license at the same time than it has seats. **Contact CMsoft** in the license panel; once CMsoft has unblocked it, **Refresh license status** (section 15.6). |
 | The activation or the trial fails with a network error | The license server (`emersonImport.license.serverUrl`) is not reachable from your network — proxy or firewall. Use **Order by e-mail** instead. |
 
 ### 16.7 Frequently asked questions
