@@ -2,7 +2,7 @@
 
 **Product:** CMsoft Import for PAC Machine Edition — Visual Studio Code extension (`MariuszCzyrnek.emerson-import`)
 **Seller:** Mariusz Czyrnek CM-SOFT, trading as CMsoft, Kornatka 23, 32-410 Dobczyce, Poland, NIP (VAT-ID) PL 894-253-07-59 — `office@cmsoft.com.pl`, <https://shop.cmsoft.com.pl>
-**Version:** 1.1 — 2026-11-27
+**Version:** 1.2 — 2026-11-28
 
 These Terms of Sale govern the purchase of paid plans for the Software. Use of
 the Software itself is governed by the [End User License Agreement](LICENSE.md)
@@ -31,18 +31,29 @@ it takes the payment, handles taxes and issues the invoice in its own name
 ## 3. Conclusion of the contract
 
 The contract is concluded when the Seller (or the payment provider) confirms
-your order. Every license is a single-Seat license: it covers one workstation.
-Prices shown are per license, for the stated billing period, and are exclusive
-of VAT unless stated otherwise. VAT is added where required; for EU business
-customers with a valid VAT-ID, the reverse-charge mechanism may apply. The order
-names the company the license is issued to and its country; the Seller records
-them on the license, and the company appears in the license details.
+your order. Each Seat of a license covers one workstation; a license has one
+Seat unless the order names more. An order for several Seats gives one license
+with that many Seats. Prices shown are per Seat, for the stated billing period,
+and are exclusive of VAT unless stated otherwise. VAT is added where required;
+for EU business customers with a valid VAT-ID, the reverse-charge mechanism may
+apply. The order names the company the license is issued to and its country;
+the Seller records them on the license, and the company appears in the license
+details.
+
+During a subscription you can change the number of its Seats in the license
+panel of the extension (*Change seats…* under *Your license*). The panel shows
+the amount before you confirm. Added Seats are charged at once, in proportion
+to the rest of the current billing period; each renewal is then charged for the
+new number of Seats. Seats that no workstation holds can be removed the same
+way; the unused part of the current billing period is credited against your
+next payment. A license bought for a fixed term without renewal keeps the
+number of Seats it was bought with.
 
 ## 4. Delivery and activation
 
 After payment is confirmed, a license key is delivered to the e-mail address you
 provided, normally within one business day. The key unlocks Paid Features on one
-workstation for the purchased term. Activation binds the license to that
+workstation per Seat for the purchased term. Activation binds a Seat to that
 workstation. If the license panel was closed before the payment was confirmed,
 *Refresh license status* in the license panel fetches the license.
 
@@ -64,11 +75,11 @@ case; contact the Seller with the license number the extension shows (*Contact
 CMsoft* in the license panel) — the Seller answers within two business days
 (Section 2 of the EULA).
 
-An organisation that needs several workstations orders one license per
-workstation and names a contact person who manages the assignment of its
-licenses and the billing relationship and keeps the organisation's billing data
-up to date. The rules for assigning licenses to named individuals are set out in
-Section 2 of the EULA.
+An organisation that needs several workstations orders one Seat per
+workstation (in one order, or added to its subscription later) and names a
+contact person who manages the assignment of its Seats and the billing
+relationship and keeps the organisation's billing data up to date. The rules
+for assigning Seats to named individuals are set out in Section 2 of the EULA.
 
 ## 4a. Free trial
 

@@ -2,7 +2,7 @@
 
 **Product:** CMsoft Import for PAC Machine Edition — Visual Studio Code extension (`MariuszCzyrnek.emerson-import`)
 **Controller:** Mariusz Czyrnek CM-SOFT, trading as CMsoft, Kornatka 23, 32-410 Dobczyce, Poland, NIP PL 894-253-07-59 — `office@cmsoft.com.pl`
-**Version:** 1.1 — 2026-11-27 (applies to extension version 1.0.0 and later)
+**Version:** 1.2 — 2026-11-28 (applies to extension version 1.0.0 and later)
 
 ---
 
@@ -61,8 +61,9 @@ machine only if you attach them yourself, for example to a support e-mail.
 
 Free Features need no license and send nothing to the Licensor. A trial, a
 purchase, the activation, refresh, move, release or cancellation of a license
-happen only when you request them in the license panel or with a license
-command; the panel asks for your consent before an order. A license stored on
+and a change of its number of Seats happen only when you request them in the
+license panel or with a license command; the panel asks for your consent
+before an order. A license stored on
 the computer is also confirmed with the license server automatically (license
 check-in, below). The following data may then be transmitted to the Licensor
 (its license server) or to the payment provider acting as merchant of record:
@@ -77,7 +78,7 @@ check-in, below). The following data may then be transmitted to the Licensor
 | Version of the license terms you accepted and the time of acceptance | Proof that the license terms were accepted before the license was issued | Art. 6(1)(b) and 6(1)(f) — legitimate interest in documenting the contract |
 | License status, activation and deactivation events | Seat management, revocation | Art. 6(1)(b) |
 | E-mail address and hardware identifier sent when the extension fetches a license bought for this computer — *Refresh license status*, and a purchase whose license panel was closed before the payment was confirmed (checked at start-up and when the panel opens, for at most 7 days) | Delivering the purchased license to the computer it was bought for: it is handed out only to a computer holding a seat of the license and only for an e-mail address the license belongs to; recording that the key reached the extension | Art. 6(1)(b) |
-| License check-in: the license key (license identifier, e-mail address, company, hardware identifier, validity), the derived hardware identifier of the computer at that moment, a random identifier of the VS Code window and the extension version — at every start of the extension, every two hours while it runs, when VS Code closes, when the license panel opens, on *Refresh license status* and once after you enter a key; the license key also when you cancel a subscription or release the license | Confirming that the license is still valid (renewing its 30-day offline period), delivering renewed keys, showing the plan and renewal status, cancelling the subscription or releasing the license at your request, removing moved or revoked licenses from the computer, detecting the use of one license on more workstations at the same time than it has Seats | Art. 6(1)(b) and 6(1)(f) — legitimate interest in protecting against unlicensed use |
+| License check-in: the license key (license identifier, e-mail address, company, hardware identifier, validity), the derived hardware identifier of the computer at that moment, a random identifier of the VS Code window and the extension version — at every start of the extension, every two hours while it runs, when VS Code closes, when the license panel opens, on *Refresh license status* and once after you enter a key; the license key also when you cancel a subscription, release the license or change its number of Seats (the license server then asks Paddle to change the quantity of your subscription) | Confirming that the license is still valid (renewing its 30-day offline period), delivering renewed keys, showing the plan and renewal status, cancelling the subscription, releasing the license or changing its number of Seats at your request, removing moved or revoked licenses from the computer, detecting the use of one license on more workstations at the same time than it has Seats | Art. 6(1)(b) and 6(1)(f) — legitimate interest in protecting against unlicensed use |
 | Country of the network connection of each check-in, derived on the license server from the IP address (the IP address itself is not stored) | Evidence when a license is used in several places at the same time | Art. 6(1)(f) |
 | Moving a license to another computer: the e-mail address, company and country you enter, and the confirmation code sent to the e-mail address of the license | Confirming that you own the license before it is activated on another computer | Art. 6(1)(b) |
 | For a free trial: the hardware identifier and the e-mail address | Granting one trial per product, computer and e-mail address | Art. 6(1)(f) — legitimate interest in preventing repeated trials |

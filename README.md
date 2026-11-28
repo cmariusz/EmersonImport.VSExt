@@ -3,7 +3,7 @@
 🌐 **[www.cmsoft.com.pl](https://www.cmsoft.com.pl)** — all CMsoft extensions, the shop and contact
 
 <!-- VERSION-BADGE -->
-[![Version](https://img.shields.io/badge/version-1.5.0-blue)](https://marketplace.visualstudio.com/items?itemName=MariuszCzyrnek.emerson-import)
+[![Version](https://img.shields.io/badge/version-1.6.0-blue)](https://marketplace.visualstudio.com/items?itemName=MariuszCzyrnek.emerson-import)
 <!-- /VERSION-BADGE -->
 
 Import Emerson PAC Machine Edition projects into VS Code as PLCopen XML and Structured Text, edit them and export them back to PME - with Copilot tools, a chat assistant and an MCP server.
@@ -63,8 +63,9 @@ and the next import or export is available 15 minutes after the previous one has
 and after a restart. An operation over the limit is refused before anything is read or changed, and the dialog
 says what the limit is and when the next operation is possible. PRO and the free trial have no limits.
 
-PRO comes as a monthly or yearly subscription per seat, with a free trial — see
-**CMsoft Import for PAC Machine Edition: Manage License / Subscription** and the shared **CMsoft** item in
+PRO comes as a monthly or yearly subscription per seat, with a free trial. One license can cover several
+computers: the purchase page asks for the number, and **Change seats…** in the license panel changes it later
+— see **CMsoft Import for PAC Machine Edition: Manage License / Subscription** and the shared **CMsoft** item in
 the status bar.
 
 **What's New** — after the installation and after an update that brings news, the extension opens a *What's

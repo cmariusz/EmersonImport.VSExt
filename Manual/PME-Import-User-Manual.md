@@ -2,7 +2,7 @@
 
 ## User Manual
 
-**Extension:** CMsoft Import for PAC Machine Edition (`MariuszCzyrnek.emerson-import`) · **Version described:** 1.5.0 · **Date:** November 2026  
+**Extension:** CMsoft Import for PAC Machine Edition (`MariuszCzyrnek.emerson-import`) · **Version described:** 1.6.0 · **Date:** November 2026  
 **Vendor:** CMsoft · [shop.cmsoft.com.pl](https://shop.cmsoft.com.pl) · [office@cmsoft.com.pl](mailto:office@cmsoft.com.pl) · [questions and problem reports](https://github.com/cmariusz/EmersonImport.VSExt/issues)
 
 ![Architecture overview](images/01-architecture.png)
@@ -11,7 +11,7 @@ This manual shows how to install the extension, what PAC Machine Edition needs f
 
 All screenshots were taken with VS Code 1.143 (dark theme) and PAC Machine Edition 10.7 on Windows 11, against a small demo project called **ZZ_CMsoft_ManualDemo** (one PACSystems RX3i target named `Target1`). Numbered red callouts in the pictures are explained in the text below each picture. Private values (license e-mail, license ID, hardware ID, session tokens, the names of other projects in the PAC Machine Edition project store) are hidden by hatched boxes. The chat answers in chapter 11 were written by a scripted stand-in model, because the screenshots were made in a VS Code without a Copilot subscription; the tool calls, the confirmations and the results in those pictures are real (section 11.1).
 
-> **Which version is this?** The manual describes CMsoft Import for PAC Machine Edition **1.5.0**. If the version you installed is older (Extensions view → CMsoft Import for PAC Machine Edition → version number), some commands, messages or settings described here may not exist in it. Update the extension first.
+> **Which version is this?** The manual describes CMsoft Import for PAC Machine Edition **1.6.0**. If the version you installed is older (Extensions view → CMsoft Import for PAC Machine Edition → version number), some commands, messages or settings described here may not exist in it. Update the extension first.
 
 ## Contents
 
@@ -416,7 +416,7 @@ and **CHANGELOG** tabs. Before the installation **Install** is also available th
 **Disable** and **Uninstall**; before the installation the page shows **Install** at that place. The identifier of the extension is
 `MariuszCzyrnek.emerson-import`.*
 
-> **Version note.** The Marketplace may show a version that is older than the one this manual describes (1.5.0). The
+> **Version note.** The Marketplace may show a version that is older than the one this manual describes (1.6.0). The
 > **CHANGELOG** tab lists what each version added. If you need a build that is not on the Marketplace yet, install the VSIX file you
 > received from the vendor (next section).
 
@@ -444,13 +444,13 @@ Use this for computers without internet access, for builds sent to you by the ve
 code --install-extension MariuszCzyrnek.emerson-import
 
 # from a file
-code --install-extension C:\Downloads\emerson-import-1.5.0.vsix
+code --install-extension C:\Downloads\emerson-import-1.6.0.vsix
 
 # check what is installed
 code --list-extensions --show-versions
 ```
 
-The last command lists `mariuszczyrnek.emerson-import@1.5.0` among the installed extensions (VS Code prints the identifier in
+The last command lists `mariuszczyrnek.emerson-import@1.6.0` among the installed extensions (VS Code prints the identifier in
 lower case).
 
 ### 3.5 What you see after the installation
@@ -2448,7 +2448,7 @@ The answer to `initialize` names the server and its version:
 
 ```json
 { "result": { "protocolVersion": "2025-06-18", "capabilities": { "tools": {} },
-              "serverInfo": { "name": "emerson-import", "version": "1.5.0" } }, "jsonrpc": "2.0", "id": 1 }
+              "serverInfo": { "name": "emerson-import", "version": "1.6.0" } }, "jsonrpc": "2.0", "id": 1 }
 ```
 
 A tool call and its result — every tool answers with **one text item that holds a JSON document**; parse it as the examples do:
@@ -2860,7 +2860,8 @@ Licenses are never stored in settings; the key is in VS Code's secret storage an
 * A **free trial** gives all PRO features for a limited number of days (the panel shows how many). No payment card is needed; one trial per
   computer and per e-mail address. After it ends the extension returns to FREE — nothing is deleted.
 
-PRO is sold as a monthly or yearly subscription per computer (a *seat*); the license panel and the pricing page show the current offer.
+PRO is sold as a monthly or yearly subscription per computer (a *seat*); one license can cover several computers (section 15.4). The license
+panel and the pricing page show the current offer.
 
 ### 15.2 Where you see the state
 
@@ -2920,6 +2921,10 @@ e-mail, seat, license ID and hardware ID.*
 3. When the last step is done the badge changes to **PRO**. Click **Save key to file** and keep the file: you need the key after a
    reinstallation of Windows.
 
+**Several computers.** The purchase page asks how many **computers** the license is for: you get **one license** with that many seats — one
+license ID, one e-mail address, one invoice. Each other computer then activates it with **I already have a license**; during a subscription
+**Change seats…** changes the number (section 15.6).
+
 **Paid, but the panel still says FREE?** (For example you closed the panel before the payment was confirmed.) Click **Refresh license status**:
 it fetches the license from the license server. A purchase that was started but not activated is also remembered for seven days and checked when
 VS Code starts and when the panel opens.
@@ -2940,7 +2945,8 @@ different machine* — generate a new token on this computer and request a new k
 | --- | --- |
 | Extend or renew | **Extend license** in **Your license**. |
 | Stop the renewal | **Cancel subscription**: it will not renew and nothing more is charged; the license stays valid until the end of the paid period. (Only shown while the subscription renews automatically.) |
-| See the seat and validity | **Your license** (a license covers one computer: *Seat 1 of 1*). |
+| See the seat and validity | **Your license** (*Seat 1 of 3*: this computer holds seat 1 of a license for three computers). |
+| Change the number of computers | **Change seats…** (in **Your license**, for a subscription that renews automatically): enter the number of computers and click **Show price** — the panel shows what is charged now for the rest of the current period and what each renewal costs from then on. **Change to n computers** (after a confirmation) makes the change; Paddle charges the payment method of the subscription and e-mails the receipt. The license stays one license with the same ID; the new computers activate it with **I already have a license**. A smaller number removes free seats only — release the license on the computers you no longer use first; the unused part of the removed seats is credited to your next payment. |
 | Give the seat back | **Release license from this computer** (after a confirmation). The key is removed here and the seat is free for another computer. It needs a connection to the license server; offline, the panel offers to remove the key from this computer only — the seat then stays assigned to it until the license is moved from the other computer. |
 | Move to another computer | On the **new** computer open the license panel, accept the terms, fill in the **e-mail address, company and country given at the purchase**, tick the consent and click **Activate my license on this computer**. A 6-digit code is sent to the e-mail address of the license — enter it and click **Confirm**. A free seat is used at once; when the seat is still in use (the old computer is broken or out of reach), the panel lists it with its last use — **Move to this computer** takes it over, and the old computer loses the license when it next starts the extension. |
 | How often | A seat can change computers **3 times in 30 days**; for more, contact the vendor (`subscription@cmsoft.com.pl`). A **free trial** cannot be moved. |
@@ -2951,6 +2957,10 @@ different machine* — generate a new token on this computer and request a new k
 notification say *Too many computers are using license LIC-… at the same time*, the badge reads **BLOCKED** and the PRO features stop on every
 computer of the license. Click **Contact CMsoft** — an e-mail with the license number, the hardware ID and the extension version opens. When
 CMsoft has unblocked the license, click **Refresh license status**.
+
+**Seat ended because the license has fewer seats.** When the number of seats of a subscription goes down (in the panel or in the Paddle
+customer portal), the seats with the highest numbers end: their computers say *License LIC-… now covers fewer computers …* at their next start
+and return to FREE. Add a seat or release the license on another computer to use it there again.
 
 ### 15.7 Offline use, renewals, expiry
 

@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.6.0] - 2026-11-28
+
+### Added
+
+- **One license for several computers**: the purchase page asks for the number of computers, and you get one license
+  with that many seats — one license ID, one invoice. Each other computer activates it with **I already have a
+  license**. During a subscription, **Change seats…** in the license panel adds computers or removes free ones;
+  **Show price** shows the charge first.
+
+### Changed
+
+- **License documents**: EULA 1.2, Terms of Sale 1.2 and Privacy Policy 1.2 describe licenses for several computers.
+  The license panel asks you to accept them once.
+
 ## [1.5.0] - 2026-11-27
 
 ### Added
