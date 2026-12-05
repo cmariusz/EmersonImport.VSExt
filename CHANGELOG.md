@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.7.0] - 2026-12-05
+
+### Fixed
+
+- **License check-in**: closing or reloading a VS Code window was not reported to the license server, and with
+  several windows open only one of them checked in every two hours. Now every window checks in at its start and every
+  two hours, and reports when it closes, as the privacy policy describes.
+
 ## [1.6.0] - 2026-11-28
 
 ### Added
