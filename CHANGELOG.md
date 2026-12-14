@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.8.0] - 2026-12-14
+
+### Fixed
+
+- **The `.pme` folder in Git** — it holds the port and token of the MCP server and the CLI bridge, and only **Prepare Workspace** kept it out of Git. The folder now has a `.gitignore` of its own, also in FREE.
+
 ## [1.7.0] - 2026-12-05
 
 ### Fixed
